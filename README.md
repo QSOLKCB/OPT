@@ -1,4 +1,4 @@
-# OPT — QSOL Optimization Catalog
+# OPT — QSOL-IMC Optimization Catalog
 
 [![Release](https://img.shields.io/github/v/release/QSOLKCB/OPT)](https://github.com/QSOLKCB/OPT/releases/latest)
 [![Tests](https://github.com/QSOLKCB/OPT/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/OPT/actions/workflows/test.yml)
