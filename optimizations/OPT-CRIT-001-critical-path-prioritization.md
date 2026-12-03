@@ -8,6 +8,7 @@
 - `davidsonfellipe/awesome-wpo` inspected at `84f32948a6298456d6a94cff64551f39f2666e6f`
 - resource-hint, lazy-loading and prefetch references catalogued upstream
 - `sources/WPO.md`
+- [QSOLKCB/OPT issue #13](https://github.com/QSOLKCB/OPT/issues/13), 25 November 2026, and [audit-extension source assessment](../sources/YTDLP-AUDIT-EXTENSIONS.md): cost-aware scheduling guidance only; no new target benchmark or donor promotion.
 
 ## Problem
 
@@ -48,6 +49,19 @@ Freshness validation and commitment must be **one linearizable operation**. For 
 Commitment is the semantic boundary: no stale speculative result may become externally visible merely because the speculation itself had no side effects.
 
 ## Before / after evidence
+
+### Cost-aware critical paths (issue #13 extension)
+
+Work-unit counts are unreliable proxies for execution cost. Eight tasks can contain eight tiny units or seven tiny units plus one dominant unit; equal counts establish neither equal total work nor an equivalent dependency path. Collection identity also says nothing about optional runtime capabilities (OPT-ENV-001).
+
+For a declared DAG, assign each task an observed cost distribution and distinguish total charged work W from the largest dependency-path cost L. In an ideal p-worker model without extra resource bottlenecks, max(W/p, L) is a lower bound, not a schedule or a predicted wall time. Dispatch, preparation, synchronization, I/O, teardown and contention still need measurement. Use weighted path/slack and resource demand to prioritize; do not divide the task count by requested workers and call that effective concurrency.
+
+| Synthetic independent tasks | Count | Sum of declared unit costs | Longest task/path cost |
+| --- | ---: | ---: | ---: |
+| Eight costs of 1 | 8 | 8 | 1 |
+| Seven costs of 1, one cost of 10000 | 8 | 10007 | 10000 |
+
+These arbitrary costs illustrate the counterexample and are not measured seconds or transferable thresholds. Trace target cost distributions and dependency spans, cover skewed work and identical-count/different-cost fixtures, and re-profile after workload/capability changes. Cost estimates guide priority; they never authorize dropping tasks, weakening outcome equivalence or violating the protected-capacity and speculative-commitment rules above.
 
 - Environment: No controlled target-repository benchmark has been run for this OPT record.
 - Baseline: No target critical-path profile has been established here.

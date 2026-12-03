@@ -1,4 +1,4 @@
-# OPT — QSOL-IMC Optimization Catalog
+![OPT — QSOL-IMC Optimization Catalog](assets/opt-banner.svg)
 
 [![Release](https://img.shields.io/github/v/release/QSOLKCB/OPT)](https://github.com/QSOLKCB/OPT/releases/latest)
 [![Tests](https://github.com/QSOLKCB/OPT/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/OPT/actions/workflows/test.yml)
@@ -9,7 +9,7 @@
 
 OPT is a contract-driven catalog of reusable optimization patterns, with source provenance, explicit evidence boundaries and executable references. Use it to choose ways to reduce latency, memory, repeated work or CI cost while preserving the correctness contract of your application.
 
-The current release, [**v1.4.0**](https://github.com/QSOLKCB/OPT/releases/tag/v1.4.0), contains **22 optimization records**, exact Python stream references and the preserved Lean model for the five original v1.0.0 records. The *unreleased* OPT-DB-001 addition implements a read-only SQLite observatory; its synthetic evidence is not a production database speedup. Its [Zenodo archive and technical report](https://doi.org/10.5281/zenodo.23237223) provide a citable release record.
+The current release, [**v1.5.0 — Evidence Determines Promotion**](https://github.com/QSOLKCB/OPT/releases/tag/v1.5.0), contains **25 optimization records**, exact Python references, a read-only SQLite observatory, finite Pareto selection and evidence-gated hybrid execution. It preserves the Lean model for the five original v1.0.0 records. The unreleased additions below bring the development catalog to **31 records**. The [v1.4.0 Zenodo archive and technical report](https://doi.org/10.5281/zenodo.23237223) remain the citable record for that earlier 22-record release.
 
 ## Start here
 
@@ -24,6 +24,7 @@ The current release, [**v1.4.0**](https://github.com/QSOLKCB/OPT/releases/tag/v1
 - [v1.2.0](https://github.com/QSOLKCB/OPT/releases/tag/v1.2.0): the problem-contract framework and a 20-record catalog, including source-backed native vectorization, worker-local tiling, persistent worker pools and calibrated host-aware path promotion.
 - [v1.3.0](https://github.com/QSOLKCB/OPT/releases/tag/v1.3.0): working-set-aware cache capacity, bringing the catalog to 21 records. This remains a proposed synthesis; donor cache-size constants are not portable settings.
 - [v1.4.0](https://github.com/QSOLKCB/OPT/releases/tag/v1.4.0): the 22nd record, bounded replayable pair streams, plus exact equal-sum joins, residue-filtered pair streams, independent oracle tests and reproducible characterization.
+- [v1.5.0](https://github.com/QSOLKCB/OPT/releases/tag/v1.5.0): 25 records, exact Bernstein bound certificates, read-only SQLite observation, bounded Pareto selection and full-lifecycle serial/parallel/hybrid execution evidence.
 
 The v1.4.0 references include:
 
@@ -36,19 +37,41 @@ Duplicate values retain distinct indices. Modular filtering establishes congruen
 
 The [pair-allocation evidence](examples/evidence/pair-stream-reference.json), [full-join characterization](examples/evidence/pair-join-characterization.md) and [modular-filtering characterization](examples/evidence/modular-pair-stream-characterization.md) document synthetic workloads and their tradeoffs. Lower allocation can come with slower joins; sparse modular workloads can benefit while dense ones do not. These observations do not establish a target-application speedup or a universal default.
 
-## Evidence-gated hybrid execution (OPT-HYBRID-001 — unreleased)
+## Identity, execution evidence and invariant elimination (unreleased)
+
+The current development catalog contains **31 records**. [Issue #13](https://github.com/QSOLKCB/OPT/issues/13) is addressed by five new records and cost-aware guidance in OPT-CRIT-001. OPT-INV-002 separately transfers the necessary-condition pattern from [yt-dlp-enhanced PR #10](https://github.com/jbruchon/yt-dlp-enhanced/pull/10). The five original v1 records and their pinned Lean model retain their historical scope.
+
+| Record | Added behavior |
+| --- | --- |
+| [OPT-ID-001](optimizations/OPT-ID-001-semantic-identity-before-reuse.md) | Define complete semantic equivalence before reuse |
+| [OPT-ENV-001](optimizations/OPT-ENV-001-execution-capability-bound-identity.md) | Bind complete runtime, capability and coherent-generation manifests |
+| [OPT-LIFE-001](optimizations/OPT-LIFE-001-workload-completion-boundaries.md) | Check exact task coverage, outcomes, exit and teardown together |
+| [OPT-OBS-001](optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md) | Append before work; retain timing on failure and report from finally |
+| [OPT-TRUST-001](optimizations/OPT-TRUST-001-integrity-is-not-authenticity.md) | Verify bytes and qualify producer trust separately |
+| [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) | Count necessary discriminators and elide singleton identity construction |
+| [OPT-CRIT-001](optimizations/OPT-CRIT-001-critical-path-prioritization.md) | Use measured cost and dependency span; equal work counts need not mean equal cost |
+
+The original, bounded [execution-evidence reference](examples/execution_evidence.py) includes immutable execution bindings, completion assessment, failed-attempt retention and explicit unauthenticated integrity checks. The [invariant reference](examples/invariant_elision.py) retains first original objects and exact order, using a cheap discriminator to avoid complete identity construction only when no duplicate can exist. Matching discriminators still require full comparisons.
+
+The [synthetic characterization](examples/evidence/invariant-elision-characterization.md) reduces seven singleton full-key constructions to zero. It also retains collision, duplicate and fallback cases, capture costs and repeated raw observations. This is finite reference evidence; donor speedup figures have not been independently replayed, and no production or additional Lean theorem coverage is claimed. [Source identity and limitations](sources/YTDLP-AUDIT-EXTENSIONS.md) distinguish the new mechanism from the earlier blocked donor audit.
+
+```sh
+uv run --no-project python -I scripts/benchmark_invariant_elision.py --repetitions 5
+```
+
+## Evidence-gated hybrid execution (OPT-HYBRID-001 — v1.5.0)
 
 [OPT-HYBRID-001](optimizations/OPT-HYBRID-001-evidence-gated-hybrid-execution.md) compares serial, bounded process-parallel and explicitly partitioned hybrid plans using full-work oracle parity and source-bound lifecycle evidence. The [reference](examples/hybrid_execution.py) reuses the existing Pareto selector; the [optional characterization](scripts/benchmark_hybrid_execution.py) emits raw samples without imposing timing gates. Seven workers is an experimental candidate, not a universal default. The [audit provenance](sources/YTDLP-AUDIT-001.md) records historical, unverified donor observations and its BLOCK verdict. No production or formal-coverage claim is made.
 
 `uv run --no-project python -I scripts/benchmark_hybrid_execution.py --workers 7 --repetitions 2`
 
-## Multiobjective Pareto selection (OPT-PARETO-001 — unreleased)
+## Multiobjective Pareto selection (OPT-PARETO-001 — v1.5.0)
 
 The new [finite-ledger Pareto reference](examples/pareto_frontier.py) selects every nondominated, **feasible observed** design while retaining ties, mixed objective directions and original ledger order. It does **not** optimize frame rates or prove a global frontier. [OPT-PARETO-001](optimizations/OPT-PARETO-001-bounded-pareto-frontier.md) documents bounds and independent-oracle tests; the [source note](sources/ALGORITHMS-FOR-OPTIMIZATION-2026.md) acknowledges Kochenderfer and Wheeler's 2026 *Algorithms for Optimization*, chapter 15, and its licence boundary.
 
 Example: `python3 examples/pareto_frontier.py` (synthetic values; not VANILLAJS evidence).
 
-## SQLite database observatory (OPT-DB-001 — new, unreleased)
+## SQLite database observatory (OPT-DB-001 — v1.5.0)
 
 From an owner-reviewed checkout, generate a **synthetic** fixture in a private directory, inspect query plans without executing any SELECT, then explicitly measure a bounded baseline if desired. No Trinite database is modified by these example commands:
 
@@ -118,11 +141,18 @@ The immutable v1.0.0 release and its five original records are the target of the
 | [OPT-PARETO-001](optimizations/OPT-PARETO-001-bounded-pareto-frontier.md) | Bounded deterministic Pareto-frontier selection | **Implemented reference; finite-ledger correctness only** | Identify all nondominated feasible observed configurations, retaining exact metric ties, mixed directions and ledger order; no global or speedup claim |
 | [OPT-HYBRID-001](optimizations/OPT-HYBRID-001-evidence-gated-hybrid-execution.md) | Evidence-gated hybrid execution | **Implemented reference; proposed synthesis** | Remove redundant preparation, compare complete paid lifecycles and retain serial on near ties or insufficient evidence |
 | [OPT-STREAM-001](optimizations/OPT-STREAM-001-bounded-replayable-pair-streams.md) | Bounded replayable pair streams | **Implemented reference** | Enumerate exact combinations from compact inputs; buffer and replay large ties instead of materializing every result |
+| [OPT-ID-001](optimizations/OPT-ID-001-semantic-identity-before-reuse.md) | Semantic identity before reuse | **Implemented reference; synthetic evidence, no new formal coverage** | Separate presentation labels from complete semantic identity |
+| [OPT-ENV-001](optimizations/OPT-ENV-001-execution-capability-bound-identity.md) | Execution capability-bound identity | **Implemented reference; synthetic evidence, no new formal coverage** | Bind execution capabilities and coherent generation as well as collected work |
+| [OPT-LIFE-001](optimizations/OPT-LIFE-001-workload-completion-boundaries.md) | Workload completion boundaries | **Implemented reference; synthetic evidence, no new formal coverage** | Require exact outcome coverage, exit and teardown before declaring completion |
+| [OPT-OBS-001](optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md) | Retain unsuccessful measurements | **Implemented reference; synthetic evidence, no new formal coverage** | Retain failed/interrupted attempt costs without silently retrying |
+| [OPT-TRUST-001](optimizations/OPT-TRUST-001-integrity-is-not-authenticity.md) | Evidence integrity is not authenticity | **Implemented reference; synthetic evidence, no new formal coverage** | Keep checksum integrity separate from producer authenticity |
+| [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) | Invariant-gated work elimination | **Implemented reference; synthetic evidence, no new formal coverage** | Skip full identity construction only under a tested necessary condition |
 
 See [CATALOG.md](CATALOG.md) for the decision map and [README4AI.md](README4AI.md) for machine-oriented usage.
 
 ## Source material
 
+- [`sources/YTDLP-AUDIT-EXTENSIONS.md`](sources/YTDLP-AUDIT-EXTENSIONS.md) — issue #13 assessment and pinned PR #10 invariant donor, with original bounded references and explicit historical evidence limitations.
 - [`sources/YTDLP-AUDIT-001.md`](sources/YTDLP-AUDIT-001.md) — historical audit-reported execution and preparation observations; blocked donor, no reproduced speedup.
 
 - [`sources/WONDERBUILD.md`](sources/WONDERBUILD.md) — incremental execution, scheduling and rebuild-benchmark donor; GPL implementation boundary recorded.

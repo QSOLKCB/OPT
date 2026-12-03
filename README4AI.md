@@ -29,6 +29,12 @@ Before choosing an optimizer, classify:
 
 - slow deterministic tests → `OPT-PY-001`
 - proven-equivalent repeated computation → `OPT-INV-001`
+- exact cheap discriminators can exclude full equality → `OPT-INV-002`
+- display IDs conceal different effective inputs → `OPT-ID-001`
+- identical collections hide different execution capabilities → `OPT-ENV-001`
+- process exit conceals missing or unfinished workload → `OPT-LIFE-001`
+- failures discard partial measurements → `OPT-OBS-001`
+- checksums are mistaken for authentic execution evidence → `OPT-TRUST-001`
 - Lean dependency reconstruction → `OPT-LEAN-001`
 - independent parallel work → `OPT-PAR-001`
 - hot numerical/audio loop with slower control state → `OPT-DSP-001`
@@ -55,6 +61,12 @@ Before choosing an optimizer, classify:
 
 ## Important distinctions
 
+- **semantic identity** (`OPT-ID-001`): presentation names and collection counts do not authorize reuse;
+- **capability identity** (`OPT-ENV-001`): equal collected work may have different effective runtime capabilities;
+- **workload completion** (`OPT-LIFE-001`): require exact task outcomes, observed exit and teardown, not just process return;
+- **attempt observations** (`OPT-OBS-001`): retain failed/incomplete costs, but never rank them as verified samples;
+- **integrity versus authenticity** (`OPT-TRUST-001`): matching hashes do not authenticate the producer or prove execution;
+- **invariant elimination** (`OPT-INV-002`): a cheap necessary condition can exclude equality and eliminate expensive construction; a matching discriminator never proves full equality;
 - **cache/reuse**: completed result already exists;
 - **coalescing**: result does not exist yet, but equivalent callers share one in-flight evaluation;
 - **async search diversification**: independent workers should intentionally avoid evaluating the same pending region;
@@ -129,5 +141,7 @@ For `OPT-STREAM-001`, preserve indexed duplicates, complete tie products and loo
 The separate `FilteredPairSums` API generates only pairs satisfying a declared residue condition, with the same actual-sum/index ordering. Use it only for that filtered contract or an independently sound necessary condition. Congruence is not exact equality; arbitrary bucket concatenation does not preserve global ordering. Include residue arithmetic and temporary bucket construction in time/peak-memory measurements, even when eligibility is sparse. The existing exact join remains unfiltered.
 
 ## Formalization boundary
+
+For the issue #13 extensions, read `sources/YTDLP-AUDIT-EXTENSIONS.md`. The original references accept trusted caller observations and immutable, bounded synthetic inputs. They do not authenticate a producer, supervise child processes or make source-reported donor timings into reproduced evidence. Use measured cost distributions and weighted dependency paths rather than task counts to choose scheduling policy. Run the optional `scripts/benchmark_invariant_elision.py` for repeated local characterization, including collisions and capture cost; preserve partial reports on failure.
 
 `v1.0.0` contains five immutable Lean-formalized records. Post-v1 catalog records are not theorem-backed merely because they live in the same repository. See `FORMALIZATION.md`.

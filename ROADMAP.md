@@ -1,5 +1,11 @@
 # OPT Roadmap
 
+## Implemented references — issue #13 and invariant work elimination
+
+The six research observations in [issue #13](https://github.com/QSOLKCB/OPT/issues/13) now have bounded, independently authored references or scoped guidance: OPT-ID-001, OPT-ENV-001, OPT-LIFE-001, OPT-OBS-001, OPT-TRUST-001 and an OPT-CRIT-001 cost/span extension. [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) separately adds the necessary-condition pattern from yt-dlp-enhanced PR #10 without changing frozen OPT-INV-001. See [source assessment](sources/YTDLP-AUDIT-EXTENSIONS.md) and [local characterization](examples/evidence/invariant-elision-characterization.md).
+
+These are **unreleased reference mechanisms and finite counterexamples**, not authenticated donor execution, universal performance results or new theorem coverage. Production adapters still need complete immutable capture, trusted provenance, real descendant supervision, crash-durable reporting where required and target-specific full-lifecycle measurements.
+
 ## New implementation — OPT-HYBRID-001 evidence-gated hybrid execution
 
 **Implemented reference for review, not a release or production speedup:** [OPT-HYBRID-001](optimizations/OPT-HYBRID-001-evidence-gated-hybrid-execution.md) integrates a bounded exact DAG executor, immutable evidence ledger, full-work oracle and finite Pareto selection. Optional synthetic characterization evaluates serial, parallel and explicit hybrid partitions; no timing threshold is mandatory. Production adapters, authenticated immutable input capture, hard aggregate memory control, representative target calibration and independent acceptance remain future work. Do not transfer the blocked donor implementation.

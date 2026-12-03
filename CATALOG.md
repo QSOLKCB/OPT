@@ -29,6 +29,12 @@
 | Materialized combinations or equal-key joins exceed working memory | [OPT-STREAM-001](optimizations/OPT-STREAM-001-bounded-replayable-pair-streams.md) | Heap-stream indexed occurrences and replay oversized ties through a bounded buffer |
 | SQLite queries need index/plan evidence before safe tuning | [OPT-DB-001](optimizations/OPT-DB-001-evidence-gated-sqlite-observatory.md) | Inspect schema/plans read-only; optionally measure bounded SELECT baselines without authorizing DDL |
 | Competing feasible designs trade frame time, memory and quality with no agreed scalar weights | [OPT-PARETO-001](optimizations/OPT-PARETO-001-bounded-pareto-frontier.md) | Select exactly the nondominated designs from a bounded measured ledger, retaining all ties |
+| Presentation labels or equal collection counts authorize unsafe reuse | [OPT-ID-001](optimizations/OPT-ID-001-semantic-identity-before-reuse.md) | Define complete semantic equivalence before reuse |
+| Same workload collection runs under different optional capabilities | [OPT-ENV-001](optimizations/OPT-ENV-001-execution-capability-bound-identity.md) | Bind complete runtime, capability and coherent-generation manifests |
+| Successful process exit conceals missing or unfinished tasks | [OPT-LIFE-001](optimizations/OPT-LIFE-001-workload-completion-boundaries.md) | Check exact task coverage, outcomes, exit and teardown together |
+| Exceptions discard previous samples or failed-attempt costs | [OPT-OBS-001](optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md) | Append before work; retain timing on failure and report from finally |
+| A matching report hash is mistaken for authentic execution | [OPT-TRUST-001](optimizations/OPT-TRUST-001-integrity-is-not-authenticity.md) | Verify bytes and qualify producer trust separately |
+| Cheap exact fields already exclude duplicate full identities | [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) | Count necessary discriminators and elide singleton identity construction |
 
 Before selecting a record, define the target problem using [`OPTIMIZATION-PROBLEM.md`](OPTIMIZATION-PROBLEM.md).
 
@@ -131,6 +137,32 @@ A Python standard-library reference computes strict Pareto nondominance over a f
 ### OPT-HYBRID-001 — Evidence-gated hybrid execution
 
 A first-party bounded synthetic executor and deterministic evidence selector preserve canonical order, dependencies and independent full-work correctness across serial, process-parallel and hybrid plans. Current source/workload/runtime identity, budgets, complete lifecycle accounting and a material margin precede promotion. The optional benchmark retains losing samples; [YTDLP-AUDIT-001](sources/YTDLP-AUDIT-001.md) is historical motivation, not a verified production donor. See [OPT-HYBRID-001](optimizations/OPT-HYBRID-001-evidence-gated-hybrid-execution.md).
+
+### OPT-ID-001 — Semantic identity before reuse
+
+Define complete semantic equivalence before reuse. See [OPT-ID-001](optimizations/OPT-ID-001-semantic-identity-before-reuse.md) for the bounded original reference, finite tests and evidence limitations. Implemented reference status does not imply target speedup or new formal proof.
+
+### OPT-ENV-001 — Execution capability-bound identity
+
+Bind complete runtime, capability and coherent-generation manifests. See [OPT-ENV-001](optimizations/OPT-ENV-001-execution-capability-bound-identity.md) for the bounded original reference, finite tests and evidence limitations. Implemented reference status does not imply target speedup or new formal proof.
+
+### OPT-LIFE-001 — Workload completion boundaries
+
+Check exact task coverage, outcomes, exit and teardown together. See [OPT-LIFE-001](optimizations/OPT-LIFE-001-workload-completion-boundaries.md) for the bounded original reference, finite tests and evidence limitations. Implemented reference status does not imply target speedup or new formal proof.
+
+### OPT-OBS-001 — Retain unsuccessful measurements
+
+Append before work; retain timing on failure and report from finally. See [OPT-OBS-001](optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md) for the bounded original reference, finite tests and evidence limitations. Implemented reference status does not imply target speedup or new formal proof.
+
+### OPT-TRUST-001 — Evidence integrity is not authenticity
+
+Verify bytes and qualify producer trust separately. See [OPT-TRUST-001](optimizations/OPT-TRUST-001-integrity-is-not-authenticity.md) for the bounded original reference, finite tests and evidence limitations. Implemented reference status does not imply target speedup or new formal proof.
+
+### OPT-INV-002 — Invariant-gated work elimination
+
+Count necessary discriminators and elide singleton identity construction. See [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) for the bounded original reference, finite tests and evidence limitations. Implemented reference status does not imply target speedup or new formal proof.
+
+Issue #13 also extends OPT-CRIT-001: measure actual work costs and dependency span rather than equating task counts with cost. These additions do not validate the earlier blocked donor execution.
 
 ## Mathematical evidence
 
