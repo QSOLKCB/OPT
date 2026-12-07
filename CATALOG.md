@@ -35,6 +35,8 @@
 | Exceptions discard previous samples or failed-attempt costs | [OPT-OBS-001](optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md) | Append before work; retain timing on failure and report from finally |
 | A matching report hash is mistaken for authentic execution | [OPT-TRUST-001](optimizations/OPT-TRUST-001-integrity-is-not-authenticity.md) | Verify bytes and qualify producer trust separately |
 | Cheap exact fields already exclude duplicate full identities | [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) | Count necessary discriminators and elide singleton identity construction |
+| Independent recurrence components are reconstructible by symmetry | [OPT-INV-003](optimizations/OPT-INV-003-symmetry-based-state-reconstruction.md) | Evolve fewer independent fields; reconstruct exact observations |
+| Repeated exact confirmation accesses and already excluded suffixes | [OPT-INV-004](optimizations/OPT-INV-004-monotonic-prefix-partition-refinement.md) | Refine exact prefix classes; stop singleton suffix work |
 
 Before selecting a record, define the target problem using [`OPTIMIZATION-PROBLEM.md`](OPTIMIZATION-PROBLEM.md).
 
@@ -163,6 +165,14 @@ Verify bytes and qualify producer trust separately. See [OPT-TRUST-001](optimiza
 Count necessary discriminators and elide singleton identity construction. See [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) for the bounded original reference, finite tests and evidence limitations. Implemented reference status does not imply target speedup or new formal proof.
 
 Issue #13 also extends OPT-CRIT-001: measure actual work costs and dependency span rather than equating task counts with cost. These additions do not validate the earlier blocked donor execution.
+
+### OPT-INV-003 — Symmetry-based state reconstruction
+
+Evolve fewer independent fields; reconstruct exact observations. See [OPT-INV-003](optimizations/OPT-INV-003-symmetry-based-state-reconstruction.md) and [INVARIANT transfer assessment](sources/INVARIANT-CONVERGENCE.md). Bounded exact reference only; target performance not established.
+
+### OPT-INV-004 — Monotonic prefix partition refinement
+
+Refine exact prefix classes; stop singleton suffix work. See [OPT-INV-004](optimizations/OPT-INV-004-monotonic-prefix-partition-refinement.md) and [INVARIANT transfer assessment](sources/INVARIANT-CONVERGENCE.md). Bounded exact reference only; target performance not established.
 
 ## Mathematical evidence
 

@@ -1,0 +1,21 @@
+{
+  "schema": "opt.convergence.local.v1",
+  "source_commit": "a9ab64ac2a4c9cf7eb4d94587f992e89cdf4ad25",
+  "scope": "isolated focused tests only",
+  "command": "uv run --no-project python -m unittest discover -s tests -v",
+  "python": "3.13.5",
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 0.104,
+  "mirror_cases": 340,
+  "prefix_cases": 8403,
+  "source_git_blobs": {
+    "examples/invariant_convergence.py": "cc9ed1e4636bc1de1b9ef5084956b10ab600bb7d",
+    "tests/test_invariant_convergence.py": "b860158f04c8915a402a880c5d6748c95ab7350b"
+  },
+  "full_opt_suite": "not run; github DNS unavailable in local runtime",
+  "catalog_gate": "not run",
+  "lean": "not run",
+  "target_timing": "not measured"
+}
