@@ -9,7 +9,7 @@
 
 OPT is a contract-driven catalog of reusable optimization patterns, with source provenance, explicit evidence boundaries and executable references. Use it to choose ways to reduce latency, memory, repeated work or CI cost while preserving the correctness contract of your application.
 
-The current release, [**v1.5.0 — Evidence Determines Promotion**](https://github.com/QSOLKCB/OPT/releases/tag/v1.5.0), contains **25 optimization records**, exact Python references, a read-only SQLite observatory, finite Pareto selection and evidence-gated hybrid execution. It preserves the Lean model for the five original v1.0.0 records. The unreleased additions below bring the development catalog to **33 records**. The [v1.4.0 Zenodo archive and technical report](https://doi.org/10.5281/zenodo.23237223) remain the citable record for that earlier 22-record release.
+The current release, [**v1.5.0 — Evidence Determines Promotion**](https://github.com/QSOLKCB/OPT/releases/tag/v1.5.0), contains **25 optimization records**, exact Python references, a read-only SQLite observatory, finite Pareto selection and evidence-gated hybrid execution. It preserves the Lean model for the five original v1.0.0 records. The unreleased additions below bring the development catalog to **34 records**. The [v1.4.0 Zenodo archive and technical report](https://doi.org/10.5281/zenodo.23237223) remain the citable record for that earlier 22-record release.
 
 ## INVARIANT convergence
 
@@ -43,7 +43,7 @@ The [pair-allocation evidence](examples/evidence/pair-stream-reference.json), [f
 
 ## Identity, execution evidence and invariant elimination (unreleased)
 
-The current development catalog contains **33 records**. [Issue #13](https://github.com/QSOLKCB/OPT/issues/13) is addressed by five new records and cost-aware guidance in OPT-CRIT-001. OPT-INV-002 separately transfers the necessary-condition pattern from [yt-dlp-enhanced PR #10](https://github.com/jbruchon/yt-dlp-enhanced/pull/10). The five original v1 records and their pinned Lean model retain their historical scope.
+The current development catalog contains **34 records**. [Issue #13](https://github.com/QSOLKCB/OPT/issues/13) is addressed by five new records and cost-aware guidance in OPT-CRIT-001. OPT-INV-002 separately transfers the necessary-condition pattern from [yt-dlp-enhanced PR #10](https://github.com/jbruchon/yt-dlp-enhanced/pull/10). The five original v1 records and their pinned Lean model retain their historical scope.
 
 | Record | Added behavior |
 | --- | --- |
@@ -153,6 +153,7 @@ The immutable v1.0.0 release and its five original records are the target of the
 | [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) | Invariant-gated work elimination | **Implemented reference; synthetic evidence, no new formal coverage** | Skip full identity construction only under a tested necessary condition |
 | [OPT-INV-003](optimizations/OPT-INV-003-symmetry-based-state-reconstruction.md) | Symmetry-based state reconstruction | **Implemented reference; bounded exact model** | Evolve fewer independent fields; reconstruct exact observations |
 | [OPT-INV-004](optimizations/OPT-INV-004-monotonic-prefix-partition-refinement.md) | Monotonic prefix partition refinement | **Implemented reference; bounded exact model** | Refine exact prefix classes; stop singleton suffix work |
+| [OPT-INV-005](optimizations/OPT-INV-005-endpoint-prefix-preservation.md) | Endpoint prefix preservation | **Implemented reference; bounded exact model** | Stop at a fixed dependency endpoint; preserve the same observable |
 
 See [CATALOG.md](CATALOG.md) for the decision map and [README4AI.md](README4AI.md) for machine-oriented usage.
 

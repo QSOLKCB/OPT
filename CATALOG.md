@@ -37,6 +37,7 @@
 | Cheap exact fields already exclude duplicate full identities | [OPT-INV-002](optimizations/OPT-INV-002-invariant-gated-work-elimination.md) | Count necessary discriminators and elide singleton identity construction |
 | Independent recurrence components are reconstructible by symmetry | [OPT-INV-003](optimizations/OPT-INV-003-symmetry-based-state-reconstruction.md) | Evolve fewer independent fields; reconstruct exact observations |
 | Repeated exact confirmation accesses and already excluded suffixes | [OPT-INV-004](optimizations/OPT-INV-004-monotonic-prefix-partition-refinement.md) | Refine exact prefix classes; stop singleton suffix work |
+| Fixed intermediate observable does not require downstream stages | [OPT-INV-005](optimizations/OPT-INV-005-endpoint-prefix-preservation.md) | Execute only the admitted dependency prefix; verify the same endpoint |
 
 Before selecting a record, define the target problem using [`OPTIMIZATION-PROBLEM.md`](OPTIMIZATION-PROBLEM.md).
 
@@ -173,6 +174,10 @@ Evolve fewer independent fields; reconstruct exact observations. See [OPT-INV-00
 ### OPT-INV-004 — Monotonic prefix partition refinement
 
 Refine exact prefix classes; stop singleton suffix work. See [OPT-INV-004](optimizations/OPT-INV-004-monotonic-prefix-partition-refinement.md) and [INVARIANT transfer assessment](sources/INVARIANT-CONVERGENCE.md). Bounded exact reference only; target performance not established.
+
+### OPT-INV-005 — Endpoint prefix preservation
+
+Eliminate a pure sequential suffix only for an independently specified fixed-endpoint readout. See [OPT-INV-005](optimizations/OPT-INV-005-endpoint-prefix-preservation.md). Numeric parity, task quality and measured target lifecycle speed are separate gates; the historical Lean model is unchanged.
 
 ## Mathematical evidence
 
