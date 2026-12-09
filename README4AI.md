@@ -32,6 +32,7 @@ Before choosing an optimizer, classify:
 - exact cheap discriminators can exclude full equality → `OPT-INV-002`
 - independent fields reconstructible by exact operator symmetry → `OPT-INV-003`
 - exact prefix classes only split; singleton suffixes are irrelevant → `OPT-INV-004`
+- fixed intermediate observable has no required suffix dependencies → `OPT-INV-005`
 - display IDs conceal different effective inputs → `OPT-ID-001`
 - identical collections hide different execution capabilities → `OPT-ENV-001`
 - process exit conceals missing or unfinished workload → `OPT-LIFE-001`
